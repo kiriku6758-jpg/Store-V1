@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FileStore — Digital Downloads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">⬡</span>
+        FileStore
+      </a>
+      <nav class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── HERO ───────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-label">Digital Downloads</p>
+      <h1 class="hero-title">Premium files.<br>Instant delivery.</h1>
+      <p class="hero-sub">Templates, tools, and resources built for creators who ship. Download immediately after purchase.</p>
+      <a href="#products" class="btn-primary">Browse Products</a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="file-stack">
+        <div class="file-card fc1">
+          <span class="fc-ext">PDF</span>
+          <span class="fc-name">UI Kit Pro</span>
+          <span class="fc-size">48 MB</span>
+        </div>
+        <div class="file-card fc2">
+          <span class="fc-ext">ZIP</span>
+          <span class="fc-name">Source Files</span>
+          <span class="fc-size">120 MB</span>
+        </div>
+        <div class="file-card fc3">
+          <span class="fc-ext">FIG</span>
+          <span class="fc-name">Design System</span>
+          <span class="fc-size">22 MB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRUST BAR ──────────────────────────────────── -->
+  <div class="trust-bar">
+    <span>✓ Instant Download</span>
+    <span>✓ Lifetime Access</span>
+    <span>✓ Free Updates</span>
+    <span>✓ Secure Payment</span>
+  </div>
+
+  <!-- ── PRODUCTS ───────────────────────────────────── -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <h2>Products</h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="template">Templates</button>
+          <button class="filter-btn" data-filter="tool">Tools</button>
+          <button class="filter-btn" data-filter="pack">Packs</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ──────────────────────────────────────── -->
+  <section class="about-section" id="about">
+    <div class="container about-inner">
+      <div class="about-text">
+        <h2>Why FileStore?</h2>
+        <p>Everything here is built by practitioners — not spec-sheet creators. Every file has been tested in real projects before it hits the store.</p>
+        <p>Buy once. Download forever. All future updates included at no extra cost.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Files sold</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">200+</span>
+          <span class="stat-label">Customers</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4.9★</span>
+          <span class="stat-label">Avg rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CART DRAWER ────────────────────────────────── -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h3>Cart</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="total-price" id="totalPrice">$0.00</span>
+      </div>
+      <button class="btn-primary full-width" id="checkoutBtn">Checkout</button>
+      <p class="secure-note">🔒 Secure payment via Stripe</p>
+    </div>
+  </aside>
+
+  <!-- ── CHECKOUT MODAL ─────────────────────────────── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Checkout">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h3 class="modal-title">Complete your order</h3>
+      <div class="modal-summary" id="modalSummary"></div>
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email"/>
+          <span class="field-hint">Download link sent here instantly.</span>
+        </div>
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="card">Card number</label>
+            <input type="text" id="card" name="card" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric"/>
+          </div>
+          <div class="form-group sm">
+            <label for="expiry">Expiry</label>
+            <input type="text" id="expiry" name="expiry" placeholder="MM/YY" maxlength="5" inputmode="numeric"/>
+          </div>
+          <div class="form-group sm">
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" inputmode="numeric"/>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary full-width" id="payBtn">
+          Pay <span id="payAmount"></span>
+        </button>
+      </form>
+      <p class="modal-note">This is a demo. No real payment is processed.</p>
+    </div>
+  </div>
+
+  <!-- ── SUCCESS MODAL ──────────────────────────────── -->
+  <div class="modal-overlay" id="successOverlay" style="display:none">
+    <div class="modal success-modal">
+      <div class="success-icon">✓</div>
+      <h3>Order complete!</h3>
+      <p>Download links have been sent to your email. Check your inbox.</p>
+      <button class="btn-primary" id="successClose">Done</button>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="logo"><span class="logo-icon">⬡</span> FileStore</span>
+      <span class="footer-copy">&copy; 2026 FileStore. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="mailto:you@email.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+</body>
+</html>
